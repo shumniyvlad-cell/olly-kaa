@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Оплата прошла. Оттепель</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3d3c2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16120f;--ink2:#4e443d;--clay:#c65a3c;--f:'Jost',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100svh;display:grid;place-items:center;background:#f3d3c2;color:var(--ink);font:400 19px/1.55 var(--f);-webkit-font-smoothing:antialiased;padding:32px 16px}
+main{width:min(620px,100%);background:#fff;border-radius:26px;padding:40px 32px;box-shadow:0 50px 90px -50px rgba(120,50,30,.5)}
+h1{font-weight:800;font-size:clamp(36px,7vw,56px);line-height:1;letter-spacing:-.02em;margin-bottom:22px}
+p{margin-bottom:14px;color:var(--ink2)}
+p b{color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;border-radius:16px;font-weight:600;font-size:17px;text-decoration:none;background:var(--ink);color:#fff;margin-top:22px}
+.btn[hidden]{display:none}
+.small{font-size:16px;margin-top:22px}
+a{color:var(--clay)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Оплата прошла</h1>
+  <p><b>Привет. Твоя оплата прошла. Благодарю тебя.</b> Совсем скоро мы с&nbsp;тобой увидимся на&nbsp;Оттепели.</p>
+  <p id="groupText">Адрес и&nbsp;всё, что взять с&nbsp;собой, пришлю за&nbsp;пару дней до&nbsp;практики.</p>
+  <a class="btn" id="groupBtn" href="#" target="_blank" rel="noopener" hidden>Вступить в&nbsp;группу Оттепели</a>
+  <p class="small">Если что-то пошло не&nbsp;так, напиши мне: <a href="https://t.me/olly_kaa" target="_blank" rel="noopener">@olly_kaa</a></p>
+</main>
+<script>
+fetch('/api/info').then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !d.group) return;
+  const b = document.getElementById('groupBtn'); b.href = d.group; b.hidden = false;
+  document.getElementById('groupText').textContent = 'А пока вступай в группу, там будут адрес и все новости перед практикой.';
+}).catch(() => {});
+</script>
+</body>
+</html>

@@ -222,11 +222,54 @@
   /* ---------- нижняя кнопка на телефоне ---------- */
   const dock = document.getElementById('dock'), ott = document.getElementById('ottepel');
   function dockPaint() {
-    const past = scrollY > hero.offsetHeight * .8; const r = ott.getBoundingClientRect(); const onOtt = r.top < innerHeight && r.bottom > 0;
+    const past = scrollY > hero.offsetHeight * .8; const on = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }; const onOtt = on(ott) || on(document.getElementById('zapis'));
     const end = scrollY + innerHeight > document.documentElement.scrollHeight - 300;
     dock.classList.toggle('show', past && !onOtt && !end);
   }
 
+
+
+  /* ---------- запись и оплата ---------- */
+  const zf = document.getElementById('zform');
+  if (zf) {
+    const API = location.hostname.endsWith('github.io') ? 'https://ottepel.83-141-94-106.sslip.io' : '';
+    const rub = v => Number(v).toLocaleString('ru-RU').replace(/\s/g, '\u00a0') + '\u00a0₽';
+    fetch(API + '/api/info').then(r => r.ok ? r.json() : null).then(d => {
+      if (!d) return;
+      if (d.prices) { [['ottepel', 'pOttepel'], ['vip', 'pVip'], ['dvoe', 'pDvoe']].forEach(([k, id]) => { if (d.prices[k]) document.getElementById(id).textContent = rub(d.prices[k]); }); }
+      if (d.seats_left && +d.seats_left > 0) document.getElementById('seatsNote').textContent = 'по этой цене осталось ' + d.seats_left;
+    }).catch(() => {});
+    document.querySelectorAll('[data-tariff]').forEach(a => a.addEventListener('click', () => {
+      const r = zf.querySelector(`input[name=tariff][value=${a.dataset.tariff}]`); if (r) r.checked = true;
+    }));
+    const src = (() => { try { return new URLSearchParams(location.search).get('src') || sessionStorage.getItem('src') || ''; } catch (e) { return ''; } })();
+    try { if (src) sessionStorage.setItem('src', src); } catch (e) {}
+    const msg = document.getElementById('zMsg'), btn = document.getElementById('zSubmit');
+    const setErr = (id, inp, t) => { document.getElementById(id).textContent = t || ''; if (inp) inp.setAttribute('aria-invalid', t ? 'true' : 'false'); };
+    zf.addEventListener('submit', async e => {
+      e.preventDefault(); msg.textContent = '';
+      const name = zf.name.value.trim(), phone = zf.phone.value.trim(), nick = zf.nick.value.trim();
+      const tariff = (zf.querySelector('input[name=tariff]:checked') || {}).value;
+      const agree = document.getElementById('fAgree');
+      const errs = [];
+      setErr('eName', zf.name, name.length < 2 ? 'Напишите, как к вам обращаться' : ''); if (name.length < 2) errs.push(zf.name);
+      const ok = phone.replace(/\D/g, '').length >= 10;
+      setErr('ePhone', zf.phone, ok ? '' : 'Нужен телефон, чтобы я могла связаться'); if (!ok) errs.push(zf.phone);
+      setErr('eAgree', agree, agree.checked ? '' : 'Без согласия я не смогу записать вас'); if (!agree.checked) errs.push(agree);
+      if (errs.length) { errs[0].focus(); return; }
+      btn.disabled = true; const t0 = btn.innerHTML; btn.textContent = 'Открываю оплату…';
+      try {
+        const r = await fetch(API + '/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tariff, name, phone, nick, src }) });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.url) { location.href = d.url; return; }
+        if (d.errors) { if (d.errors.name) setErr('eName', zf.name, d.errors.name); if (d.errors.phone) setErr('ePhone', zf.phone, d.errors.phone); }
+        msg.textContent = d.error ? 'Оплата временно недоступна. Напишите мне в Telegram, я пришлю ссылку сама.' : 'Проверьте поля выше.';
+      } catch (err) {
+        msg.textContent = 'Не получилось открыть оплату. Проверьте интернет и нажмите ещё раз.';
+      }
+      btn.disabled = false; btn.innerHTML = t0;
+    });
+  }
 
   paint(); kinPaint(); pairPaint(); dockPaint();
 })();

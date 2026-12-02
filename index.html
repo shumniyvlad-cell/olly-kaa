@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#e4ecf0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
 <nav class="nav" aria-label="Главное меню">
   <a class="logo" href="#top"><b>Оттепель</b> Ольги Каа</a>
   <div class="therm" aria-label="Температура страницы"><span class="therm-bar"><i id="thermFill"></i></span><span id="thermVal">−12°</span></div>
-  <a class="btn btn-ink nav-cta" href="https://t.me/olly_ottepel_bot?start=ottepel_site" target="_blank" rel="noopener">Записаться</a>
+  <a class="btn btn-ink nav-cta" href="#zapis" data-tariff="ottepel">Записаться</a>
 </nav>
 
 <main>
@@ -28,7 +28,7 @@
       <div class="hero-text">
         <p class="hero-lead">Телесная терапия Ольги Каа. Для тех, кому обследования не&nbsp;дали ответа, а&nbsp;разговоры дали только облегчение.</p>
         <div class="cta-row">
-          <a class="btn btn-ink" href="https://t.me/olly_ottepel_bot?start=ottepel_site" target="_blank" rel="noopener">Оттепель 19&nbsp;декабря <small>от&nbsp;4&nbsp;900&nbsp;₽</small></a>
+          <a class="btn btn-ink" href="#zapis" data-tariff="ottepel">Оттепель 19&nbsp;декабря <small>от&nbsp;4&nbsp;900&nbsp;₽</small></a>
           <a class="btn btn-line" href="https://t.me/olly_ottepel_bot?start=opora_site" target="_blank" rel="noopener">Бесплатная практика дома</a>
         </div>
       </div>
@@ -102,8 +102,8 @@
           <div class="tier t3"><i></i><b>9 900 ₽</b><span>последние</span></div>
         </div>
         <p class="free" id="freeLine">Сейчас действует цена 4&nbsp;900&nbsp;₽, по&nbsp;ней осталось 7&nbsp;мест</p>
-        <a class="btn btn-ink wide" href="https://t.me/olly_ottepel_bot?start=ottepel_site" target="_blank" rel="noopener">Записаться на&nbsp;19&nbsp;декабря</a>
-        <p class="vip"><b>Первый ряд, 15&nbsp;000&nbsp;₽.</b> Место рядом со&nbsp;мной и&nbsp;20&nbsp;минут вдвоём после практики. <a class="link" href="https://t.me/olly_ottepel_bot?start=ottepel_site" target="_blank" rel="noopener">Хочу в&nbsp;первый ряд</a></p>
+        <a class="btn btn-ink wide" href="#zapis" data-tariff="ottepel">Записаться на&nbsp;19&nbsp;декабря</a>
+        <p class="vip"><b>Первый ряд, 15&nbsp;000&nbsp;₽.</b> Место рядом со&nbsp;мной и&nbsp;20&nbsp;минут вдвоём после практики. <a class="link" href="#zapis" data-tariff="vip">Хочу в&nbsp;первый ряд</a></p>
       </div>
       <div class="hall-wrap">
         <figure class="reel">
@@ -113,6 +113,39 @@
         </figure>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="zapis sec" id="zapis" data-bg="#fbf1ea" data-ink="dark">
+  <div class="wrap zapis-in">
+    <div>
+      <p class="kick">Запись и оплата</p>
+      <h2 class="h2 rv">Забронировать место</h2>
+      <p class="lead">Оставьте имя и телефон, дальше откроется страница оплаты. После оплаты пришлю адрес и всё, что взять с&nbsp;собой.</p>
+      <p class="zapis-alt">Есть вопрос до&nbsp;оплаты? <a href="https://t.me/olly_kaa" target="_blank" rel="noopener">Напишите мне в&nbsp;Telegram</a></p>
+    </div>
+    <form class="zform" id="zform" novalidate>
+      <fieldset class="opts" aria-describedby="eTariff">
+        <legend class="field">Что бронируем</legend>
+        <label class="opt"><input type="radio" name="tariff" value="ottepel" checked><span><b>Оттепель, 19&nbsp;декабря</b><small id="seatsNote">место на&nbsp;коврике</small></span><em id="pOttepel">4&nbsp;900&nbsp;₽</em></label>
+        <label class="opt"><input type="radio" name="tariff" value="vip"><span><b>Первый ряд, 19&nbsp;декабря</b><small>рядом со&nbsp;мной и&nbsp;20&nbsp;минут вдвоём после</small></span><em id="pVip">15&nbsp;000&nbsp;₽</em></label>
+        <label class="opt"><input type="radio" name="tariff" value="dvoe"><span><b>«Двое», 20&nbsp;декабря</b><small>практика для пары, цена за&nbsp;двоих</small></span><em id="pDvoe">25&nbsp;000&nbsp;₽</em></label>
+      </fieldset>
+      <div class="err" id="eTariff"></div>
+      <label class="field" for="fName">Как вас зовут</label>
+      <input class="inp" id="fName" name="name" autocomplete="name" required aria-describedby="eName">
+      <div class="err" id="eName"></div>
+      <label class="field" for="fPhone">Телефон</label>
+      <input class="inp" id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required aria-describedby="ePhone">
+      <div class="err" id="ePhone"></div>
+      <label class="field" for="fNick">Ник в&nbsp;Telegram или MAX <span class="opt-note">необязательно</span></label>
+      <input class="inp" id="fNick" name="nick" autocomplete="off" placeholder="@ник">
+      <div class="err"></div>
+      <label class="agree"><input type="checkbox" id="fAgree" aria-describedby="eAgree"> <span>Согласен(на) на&nbsp;обработку персональных данных по&nbsp;<a href="privacy.html" target="_blank">политике</a></span></label>
+      <div class="err" id="eAgree"></div>
+      <button class="btn btn-ink wide" type="submit" id="zSubmit">Перейти к&nbsp;оплате</button>
+      <p class="form-msg" id="zMsg" role="alert"></p>
+    </form>
   </div>
 </section>
 
@@ -137,7 +170,7 @@
       <p class="kick">20&nbsp;декабря, практика для пар</p>
       <h2 class="h2 big">Двое</h2>
       <p class="lead">Для пар, которые отдалились или уже стоят на&nbsp;грани. Без выяснения, кто прав: через тело вы заново чувствуете себя и&nbsp;друг друга. Я&nbsp;сама прошла развод и&nbsp;знаю, что слова в&nbsp;такой момент не&nbsp;помогают.</p>
-      <div class="dvoe-buy"><p class="price">25 000 ₽ <small>за&nbsp;пару</small></p><a class="btn btn-light" href="https://t.me/olly_ottepel_bot?start=dvoe_site" target="_blank" rel="noopener">Записаться вдвоём</a></div>
+      <div class="dvoe-buy"><p class="price">25 000 ₽ <small>за&nbsp;пару</small></p><a class="btn btn-light" href="#zapis" data-tariff="dvoe">Записаться вдвоём</a></div>
     </div>
   </div>
 </section>
@@ -253,8 +286,8 @@
 </section>
 </main>
 
-<div class="dock" id="dock"><a class="btn btn-ink wide" href="https://t.me/olly_ottepel_bot?start=ottepel_site" target="_blank" rel="noopener">Оттепель 19&nbsp;декабря, от&nbsp;4&nbsp;900&nbsp;₽</a></div>
+<div class="dock" id="dock"><a class="btn btn-ink wide" href="#zapis" data-tariff="ottepel">Оттепель 19&nbsp;декабря, от&nbsp;4&nbsp;900&nbsp;₽</a></div>
 
-<script src="main.js?v=7" defer></script>
+<script src="main.js?v=8" defer></script>
 </body>
 </html>
