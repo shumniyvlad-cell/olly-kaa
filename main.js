@@ -232,7 +232,7 @@
   /* ---------- запись и оплата ---------- */
   const zf = document.getElementById('zform');
   if (zf) {
-    const API = location.hostname.endsWith('github.io') ? 'https://ottepel.83-141-94-106.sslip.io' : '';
+    const API = location.hostname.endsWith("github.io") ? "https://ollykaa.ru" : "";
     const rub = v => Number(v).toLocaleString('ru-RU').replace(/\s/g, '\u00a0') + '\u00a0₽';
     fetch(API + '/api/info').then(r => r.ok ? r.json() : null).then(d => {
       if (!d) return;
