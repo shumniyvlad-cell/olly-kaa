@@ -1,6 +1,6 @@
 (() => {
   const CONFIG = {
-    tg: 'https://t.me/mogu_budu', // до запуска бота все «в Telegram» ведут в канал
+    bot: 'https://t.me/olly_ottepel_bot?start=',
   };
 
   /* ---------- движение: ?motion=1 включает на маках с «Уменьшить движение» ---------- */
@@ -166,7 +166,7 @@
     g.innerHTML = `<circle class="halo" cx="${x}" cy="${y}" r="26"/><circle class="dot" cx="${x}" cy="${y}" r="6"/><circle cx="${x}" cy="${y}" r="22" fill="transparent"/>`;
     zg.appendChild(g);
     const li = document.createElement('li'); li.className = 'zitem'; li.id = 'z-' + id; li.dataset.z = id;
-    li.innerHTML = `<h3><small>${name}</small>${h}</h3><p>${p}</p><p><b>Как я с этим работаю.</b> ${w}</p>` + (i === Z.length - 1 || id === 'chest' ? `<a class="btn btn-ink" href="${CONFIG.tg}" target="_blank" rel="noopener">Практика на 12 минут в Telegram</a>` : '');
+    li.innerHTML = `<h3><small>${name}</small>${h}</h3><p>${p}</p><p><b>Как я с этим работаю.</b> ${w}</p>` + (i === Z.length - 1 || id === 'chest' ? `<a class="btn btn-ink" href="${CONFIG.bot}telo_site" target="_blank" rel="noopener">Тест «Где застряло» в Telegram</a>` : '');
     zlist.appendChild(li);
     const go = () => { const el = document.getElementById('z-' + id); scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * .3, behavior: motion ? 'smooth' : 'auto' }); setZone(id); };
     g.addEventListener('click', go); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
@@ -180,16 +180,19 @@
   const zIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setZone(e.target.dataset.z); }), { rootMargin: '-42% 0px -52% 0px' });
   zlist.querySelectorAll('.zitem').forEach(li => zIO.observe(li));
 
-  /* ---------- зал на 70 ковриков ---------- */
-  const hall = document.getElementById('hall');
-  for (let i = 0; i < 70; i++) { const m = document.createElement('i'); m.className = 'mat ' + (i < 30 ? 'p1' : i < 60 ? 'p2' : 'p3'); m.style.transitionDelay = (motion ? (i % 10) * 25 + Math.floor(i / 10) * 70 : 0) + 'ms'; hall.appendChild(m); }
-  const tabs = [...document.querySelectorAll('.tabs [role=tab]')], ottBtn = document.getElementById('ottBtn');
-  tabs.forEach(t => t.addEventListener('click', () => {
-    tabs.forEach(x => x.setAttribute('aria-selected', x === t)); const d = t.dataset.d + ' декабря';
-    ottBtn.textContent = 'Забронировать коврик на ' + d; ottBtn.dataset.date = d;
-    hall.classList.remove('in'); void hall.offsetWidth; hall.classList.add('in');
-  }));
-  ottBtn.dataset.date = '13 декабря';
+  /* ---------- видео из зала ---------- */
+  const hv = document.getElementById('hallVideo'), hs = document.getElementById('hallSnd');
+  if (hv) {
+    let wantSound = false;
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { if (motion || wantSound) hv.play().catch(() => {}); } else hv.pause();
+    }), { threshold: .4 }).observe(hv);
+    hs.addEventListener('click', () => {
+      hv.muted = !hv.muted; wantSound = !hv.muted; hs.setAttribute('aria-pressed', String(!hv.muted));
+      hs.textContent = hv.muted ? 'Включить звук' : 'Выключить звук';
+      if (!hv.muted) { hv.currentTime = 0; hv.play().catch(() => {}); }
+    });
+  }
 
   /* ---------- калькулятор пакетов ---------- */
   const PR = { online: { 4: 90000, 6: 130000 }, office: { 4: 180000, 6: 250000 } };
@@ -214,7 +217,7 @@
     if (el.id === 'cups') [...el.children].forEach((c, i) => { c.style.setProperty('--lvl', ['34%', '20%', '6%'][i]); setTimeout(() => c.classList.add('full'), motion ? i * 450 : 0); });
     io.unobserve(el);
   }), { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.rv,.step,#hall,#cups').forEach(el => motion ? io.observe(el) : (el.classList.add('in'), el.id === 'cups' && [...el.children].forEach((c, i) => { c.style.setProperty('--lvl', ['34%', '20%', '6%'][i]); c.classList.add('full'); })));
+  document.querySelectorAll('.rv,.step,#cups').forEach(el => motion ? io.observe(el) : (el.classList.add('in'), el.id === 'cups' && [...el.children].forEach((c, i) => { c.style.setProperty('--lvl', ['34%', '20%', '6%'][i]); c.classList.add('full'); })));
 
   /* ---------- нижняя кнопка на телефоне ---------- */
   const dock = document.getElementById('dock'), ott = document.getElementById('ottepel');
@@ -224,49 +227,6 @@
     dock.classList.toggle('show', past && !onOtt && !end);
   }
 
-  /* ---------- лист записи ---------- */
-  const sheet = document.getElementById('sheet'), bg = document.getElementById('sheetBg'), body = document.getElementById('sheetBody');
-  let opener = null;
-  const forms = {
-    ottepel: (d, tier) => ({ title: 'Коврик на «Оттепели»', sub: 'Адрес и короткую анкету пришлю после оплаты.', opts: [['o13', '13 декабря, первые 30 мест', '4 900 ₽', d !== '27 декабря' && tier !== 'vip'], ['o27', '27 декабря, первые 30 мест', '4 900 ₽', d === '27 декабря' && tier !== 'vip'], ['vip', 'Первый ряд и разбор 20 минут', '15 000 ₽', tier === 'vip']], cta: 'Перейти к оплате' }),
-    dvoe: () => ({ title: '«Двое», 20 декабря', sub: 'Практика для пары, цена за двоих.', opts: [['d1', 'Ранняя бронь до 30 ноября', '19 000 ₽', true], ['d2', 'Обычная цена', '25 000 ₽', false]], cta: 'Перейти к оплате' }),
-    gift: () => ({ title: 'Сертификат на «Оттепель»', sub: 'Открытку пришлю в Telegram сразу после оплаты.', opts: [['g1', 'Место на практике', '4 900 ₽', true], ['g2', 'Первый ряд и разбор', '15 000 ₽', false]], cta: 'Перейти к оплате' }),
-    talk: () => ({ title: 'Разговор 20 минут', sub: 'Бесплатно. Я напишу вам и предложу время.', opts: [], cta: 'Записаться на разговор' })
-  };
-  function open(kind, d, tier, btn) {
-    opener = btn; const fm = forms[kind](d, tier);
-    body.innerHTML = `<h3 id="sheetTitle">${fm.title}</h3><p class="sub">${fm.sub}</p><form id="bookForm" novalidate>
-      ${fm.opts.map(o => `<label class="opt"><span><input type="radio" name="opt" value="${o[0]}" ${o[3] ? 'checked' : ''}>${o[1]}</span><b>${o[2]}</b></label>`).join('')}
-      <label class="field" for="fName">Как вас зовут</label><input class="inp" id="fName" autocomplete="name"><div class="err" id="eName"></div>
-      <label class="field" for="fTel">Телефон или ник в Telegram</label><input class="inp" id="fTel" autocomplete="tel"><div class="err" id="eTel"></div>
-      <button class="btn btn-ink" type="submit">${fm.cta}</button><p class="fine">Нажимая кнопку, вы соглашаетесь с офертой и обработкой данных.</p></form>`;
-    sheet.style.transform = ''; sheet.classList.add('open'); bg.classList.add('open'); document.body.style.overflow = 'hidden';
-    history.pushState({ sheet: 1 }, '');
-    setTimeout(() => document.getElementById('fName').focus({ preventScroll: true }), 350);
-    document.getElementById('bookForm').addEventListener('submit', submit);
-  }
-  function submit(e) {
-    e.preventDefault(); const nm = document.getElementById('fName'), tl = document.getElementById('fTel'); let bad = null;
-    [[nm, 'eName', 'Напишите, как к вам обращаться'], [tl, 'eTel', 'Оставьте телефон или ник, чтобы я могла написать']].forEach(([el, id, msg]) => { const ok = el.value.trim().length > 1; el.setAttribute('aria-invalid', !ok); document.getElementById(id).textContent = ok ? '' : msg; if (!ok && !bad) bad = el; });
-    if (bad) { bad.focus(); return; }
-    const b = e.target.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Отправляем…';
-    setTimeout(() => { body.innerHTML = `<div class="done"><h3>Заявка принята</h3><p class="sub">Это черновик: оплата и отправка в бота появятся после согласования. Пока заявку можно продублировать в Telegram.</p><a class="btn btn-ink" href="${CONFIG.tg}" target="_blank" rel="noopener">Открыть Telegram</a></div>`; }, 700);
-  }
-  function close(fromPop) {
-    if (!sheet.classList.contains('open')) return;
-    sheet.classList.remove('open'); bg.classList.remove('open'); sheet.style.transform = ''; document.body.style.overflow = '';
-    if (!fromPop && history.state && history.state.sheet) history.back();
-    opener && opener.focus({ preventScroll: true });
-  }
-  document.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => open(b.dataset.book, b.dataset.date, b.dataset.tier, b)));
-  bg.onclick = () => close(); document.getElementById('sheetX').onclick = () => close();
-  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  addEventListener('popstate', () => close(true));
-  // смахнуть лист вниз за ручку
-  const grab = document.getElementById('grab'); let sy = null;
-  grab.addEventListener('pointerdown', e => { sy = e.clientY; grab.setPointerCapture(e.pointerId); sheet.style.transition = 'none'; });
-  grab.addEventListener('pointermove', e => { if (sy === null) return; const d = Math.max(0, e.clientY - sy); sheet.style.transform = `translate(-50%,${d}px)`; });
-  grab.addEventListener('pointerup', e => { if (sy === null) return; const d = e.clientY - sy; sy = null; sheet.style.transition = ''; if (d > 90) close(); else sheet.style.transform = ''; });
 
   paint(); kinPaint(); pairPaint(); dockPaint();
 })();
