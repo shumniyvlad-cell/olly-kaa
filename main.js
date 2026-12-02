@@ -242,6 +242,7 @@
     document.querySelectorAll('[data-tariff]').forEach(a => a.addEventListener('click', () => {
       const r = zf.querySelector(`input[name=tariff][value=${a.dataset.tariff}]`); if (r) r.checked = true;
     }));
+    { const t = new URLSearchParams(location.search).get('t'); const r = t && zf.querySelector(`input[name=tariff][value=${CSS.escape(t)}]`); if (r) r.checked = true; }
     const src = (() => { try { return new URLSearchParams(location.search).get('src') || sessionStorage.getItem('src') || ''; } catch (e) { return ''; } })();
     try { if (src) sessionStorage.setItem('src', src); } catch (e) {}
     const msg = document.getElementById('zMsg'), btn = document.getElementById('zSubmit');
