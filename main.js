@@ -64,7 +64,7 @@
     const setErr = (id, inp, t) => { document.getElementById(id).textContent = t || ''; if (inp) inp.setAttribute('aria-invalid', t ? 'true' : 'false'); };
     zf.addEventListener('submit', async e => {
       e.preventDefault(); msg.textContent = '';
-      const name = zf.name.value.trim(), phone = zf.phone.value.trim(), nick = zf.nick.value.trim();
+      const name = zf.name.value.trim(), phone = zf.phone.value.trim(), nick = zf.nick.value.trim(), promo = zf.promo.value.trim();
       const tariff = (zf.querySelector('input[name=tariff]:checked') || {}).value;
       const agree = document.getElementById('fAgree');
       const errs = [];
@@ -75,7 +75,7 @@
       if (errs.length) { errs[0].focus(); return; }
       btn.disabled = true; const t0 = btn.innerHTML; btn.textContent = 'Открываю оплату…';
       try {
-        const r = await fetch(API + '/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tariff, name, phone, nick, src }) });
+        const r = await fetch(API + '/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tariff, name, phone, nick, src, promo }) });
         const d = await r.json().catch(() => ({}));
         if (r.ok && d.url) { location.href = d.url; return; }
         if (d.errors) { if (d.errors.name) setErr('eName', zf.name, d.errors.name); if (d.errors.phone) setErr('ePhone', zf.phone, d.errors.phone); }
