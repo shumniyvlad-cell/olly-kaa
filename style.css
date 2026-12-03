@@ -111,7 +111,7 @@ p+p{margin-top:12px}
 /* атмосфера */
 .atmo{position:relative;min-height:560px;display:flex;align-items:flex-end;overflow:hidden}
 .atmo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 85%}
-.atmo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,30,18,0) 25%,rgba(28,30,18,.78))}
+.atmo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,30,18,.1) 0%,rgba(28,30,18,.5) 45%,rgba(28,30,18,.82))}
 .atmo-in{position:relative;z-index:1;padding:120px 0 56px;color:#fff;max-width:760px}
 .atmo-in p{font-family:var(--serif);font-size:clamp(20px,2.4vw,26px);line-height:1.35}
 @media (min-width:900px){.atmo-in{margin-left:max(16px,calc((100% - 1160px)/2))}}
