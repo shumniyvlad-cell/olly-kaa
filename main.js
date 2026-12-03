@@ -181,17 +181,18 @@
   zlist.querySelectorAll('.zitem').forEach(li => zIO.observe(li));
 
   /* ---------- видео из зала ---------- */
-  const hv = document.getElementById('hallVideo'), hs = document.getElementById('hallSnd');
+  const hv = document.getElementById('hallVideo'), hs = document.getElementById('hallSnd'), hp = document.getElementById('hallPlay');
   if (hv) {
-    let wantSound = false;
+    let user = false; // человек сам нажал «смотреть» — тогда играем и без «движения»
+    const sync = () => { hp.hidden = !hv.paused; hs.hidden = hv.paused; hs.textContent = hv.muted ? 'Включить звук' : 'Выключить звук'; hs.setAttribute('aria-pressed', String(!hv.muted)); };
+    ['play', 'pause', 'volumechange'].forEach(t => hv.addEventListener(t, sync));
     new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { if (motion || wantSound) hv.play().catch(() => {}); } else hv.pause();
+      if (e.isIntersecting) { if (motion || user) hv.play().catch(() => {}); } else hv.pause();
     }), { threshold: .4 }).observe(hv);
-    hs.addEventListener('click', () => {
-      hv.muted = !hv.muted; wantSound = !hv.muted; hs.setAttribute('aria-pressed', String(!hv.muted));
-      hs.textContent = hv.muted ? 'Включить звук' : 'Выключить звук';
-      if (!hv.muted) { hv.currentTime = 0; hv.play().catch(() => {}); }
-    });
+    hp.addEventListener('click', () => { user = true; hv.muted = false; hv.currentTime = 0; hv.play().catch(() => {}); });
+    hv.addEventListener('click', () => { if (hv.paused) { user = true; hv.play().catch(() => {}); } else hv.pause(); });
+    hs.addEventListener('click', () => { hv.muted = !hv.muted; if (!hv.muted) { user = true; hv.play().catch(() => {}); } });
+    sync();
   }
 
   /* ---------- калькулятор пакетов ---------- */

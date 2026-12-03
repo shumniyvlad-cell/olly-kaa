@@ -125,6 +125,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r);background:#2a1716;box-shadow:0 40px 80px -40px rgba(120,50,30,.55)}
 .reel-snd{position:absolute;left:14px;top:14px;min-height:44px;padding:0 16px;border-radius:12px;background:rgba(22,18,15,.72);color:#fff;font-weight:600;font-size:15px}
 .reel-snd:hover{background:rgba(22,18,15,.88)}
+.reel-snd[hidden],.reel-play[hidden]{display:none}
+.reel video{cursor:pointer}
+.reel-play{position:absolute;left:50%;top:auto;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;min-height:60px;padding:0 26px 0 20px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:600;font-size:17px;box-shadow:0 20px 40px -12px rgba(0,0,0,.45);transition:transform .3s var(--ease)}
+.reel-play:hover{transform:translateX(-50%) scale(1.04)}
+.reel-play span{width:0;height:0;border-left:16px solid var(--clay);border-top:10px solid transparent;border-bottom:10px solid transparent}
 .reel figcaption{margin-top:12px;font-size:16px;color:var(--ink2);text-align:center}
 /* а если всё ок */
 .ok-lead{margin:22px 0 44px}
