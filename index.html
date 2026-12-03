@@ -4,292 +4,243 @@
 <meta charset="utf-8">
 <script>if(location.hostname.endsWith("github.io"))location.replace("https://ollykaa.ru/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Оттепель, 19 декабря. Телесная практика Ольги Каа в Москве</title>
-<meta name="description" content="Оттепель: 5 часов телесных и энергетических практик в Москве, 19 декабря. Для тех, кто давно держится из последних сил. Ольга Каа, телесный терапевт.">
+<title>Оттепель, 19 декабря. Телесные и энергетические практики Ольги Каа в Москве</title>
+<meta name="description" content="Оттепель: 5 часов телесных и энергетических практик с Ольгой Каа. 19 декабря, суббота, Москва. Чтобы выдохнуть тревогу, расслабиться и вернуть себе силы.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#e4ecf0">
+<meta name="theme-color" content="#f4f0e6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 
-<nav class="nav" aria-label="Главное меню">
-  <a class="logo" href="#top"><b>Оттепель</b> Ольги Каа</a>
-  <div class="therm" aria-label="Температура страницы"><span class="therm-bar"><i id="thermFill"></i></span><span id="thermVal">−12°</span></div>
-  <a class="btn btn-ink nav-cta" href="#zapis" data-tariff="ottepel">Записаться</a>
-</nav>
-
-<main>
-<header class="hero sec" id="top" data-bg="#e4ecf0" data-ink="dark">
-  <canvas id="snow" aria-hidden="true"></canvas>
-  <div class="wrap hero-in">
-    <h1 class="word" id="word" aria-label="Оттепель"></h1>
-    <div class="hero-row">
-      <div class="hero-text">
-        <p class="hero-lead">Телесная терапия Ольги Каа. Для тех, кому обследования не&nbsp;дали ответа, а&nbsp;разговоры дали только облегчение.</p>
-        <div class="cta-row">
-          <a class="btn btn-ink" href="#zapis" data-tariff="ottepel">Оттепель 19&nbsp;декабря <small>от&nbsp;4&nbsp;900&nbsp;₽</small></a>
-          <a class="btn btn-line" href="https://t.me/olly_ottepel_bot?start=opora_site" target="_blank" rel="noopener">Бесплатная практика дома</a>
-        </div>
-      </div>
-      <figure class="portrait">
-        <img src="img/hero.jpg" alt="Ольга Каа, телесный терапевт" width="720" height="800" fetchpriority="high">
-        <canvas id="frost" aria-hidden="true"></canvas>
-        <figcaption class="frost-hint" id="frostHint">Проведите по&nbsp;стеклу</figcaption>
-      </figure>
-    </div>
-  </div>
+<header class="top">
+  <a class="logo" href="#top">Оттепель <span>Ольга Каа</span></a>
+  <nav class="menu" aria-label="Разделы">
+    <a href="#dlya">Для кого</a><a href="#chto">О&nbsp;практике</a><a href="#den">Как проходит</a><a href="#ya">Кто ведёт</a><a href="#zapis">Стоимость</a><a href="#org">Вопросы</a>
+  </nav>
+  <a class="btn btn-sm" href="#zapis" data-tariff="ottepel">Записаться</a>
 </header>
 
-<section class="kin sec" id="kin" data-bg="#e9eef0" data-ink="dark">
-  <div class="kin-sticky">
-    <p class="wrap kin-text" id="kinText">Обследования в&nbsp;норме. Психолог помог на&nbsp;неделю. А&nbsp;тело всё равно держит. Значит, говорить будем с&nbsp;ним.</p>
-  </div>
-</section>
+<main id="top">
 
-<section class="mapsec sec" id="map" data-bg="#f3eee8" data-ink="dark">
-  <div class="wrap">
-    <p class="kick">С чем приходят</p>
-    <h2 class="h2 rv">Где у&nbsp;вас застряло</h2>
-  </div>
-  <div class="wrap map">
-    <div class="body-col">
-      <div class="body-sticky">
-        <svg viewBox="0 0 240 520" class="body" role="group" aria-label="Карта тела">
-          <path class="shape" d="M120 16c-17 0-30 15-30 35s13 36 30 36 30-16 30-36-13-35-30-35Zm-16 70c0 10-1 16-5 22-29 4-47 14-53 34-6 24-8 58-10 94-2 26-6 54-6 70 0 10 10 12 14 2 6-20 12-46 16-72 2-22 6-44 10-58 2 28 4 58 6 84 2 24 4 38 4 50 0 28 2 60 6 90s6 60 6 90c0 14 20 14 20 0l2-156c2-6 10-6 12 0l2 156c0 14 20 14 20 0 0-30 2-60 6-90s6-62 6-90c0-12 2-26 4-50 2-26 4-56 6-84 4 14 8 36 10 58 4 26 10 52 16 72 4 10 14 8 14-2 0-16-4-44-6-70-2-36-4-70-10-94-6-20-24-30-53-34-4-6-5-12-5-22Z"/>
-          <g id="zones"></g>
-        </svg>
-        <p class="body-now" id="bodyNow">Грудь</p>
-      </div>
+<section class="hero wrap">
+  <div class="hero-text">
+    <p class="kicker">19 декабря, суббота · Москва</p>
+    <h1>Оттепель</h1>
+    <p class="sub">5 часов телесных и&nbsp;энергетических практик с&nbsp;Ольгой Каа</p>
+    <p class="lead">Чтобы выдохнуть тревогу, расслабиться и&nbsp;вернуть себе силы. В&nbsp;узком кругу, бережно и&nbsp;без осуждения.</p>
+    <div class="actions">
+      <a class="btn" href="#zapis" data-tariff="ottepel">Забронировать место</a>
+      <a class="link" href="#den">Как проходит день</a>
     </div>
-    <ol class="zlist" id="zlist"></ol>
   </div>
-  <div class="wrap">
-    <p class="disclaim">Это не&nbsp;диагнозы, а&nbsp;частые связи, которые я&nbsp;вижу в&nbsp;работе. Если есть симптомы, сначала к&nbsp;врачу. Я&nbsp;работаю с&nbsp;той частью, до&nbsp;которой не&nbsp;достаёт таблетка.</p>
-  </div>
+  <figure class="hero-img">
+    <picture>
+      <source media="(min-width: 900px)" srcset="img/o-hero-wide.jpg">
+      <img src="img/o-hero-tall.jpg" alt="Две руки тянутся друг к другу на фоне зелёных холмов" fetchpriority="high">
+    </picture>
+    <figcaption>«Чтобы звезда родилась, должна произойти термоядерная реакция. Так что если у&nbsp;вас внутри буря, возможно, это не&nbsp;ваш конец, а&nbsp;ваше рождение»</figcaption>
+  </figure>
 </section>
 
-<section class="how sec" id="how" data-bg="#f1e4da" data-ink="dark">
-  <div class="wrap">
-    <p class="kick">Как это работает</p>
-    <h2 class="h2 rv">Через тело, а&nbsp;не&nbsp;через годы разговоров</h2>
-    <div class="steps">
-      <article class="step"><div class="step-img"><img src="img/step1.jpg" alt="Ладони, сложенные вместе" loading="lazy"></div><b class="num">01</b><h3>Разговор 20&nbsp;минут</h3><p>Бесплатно. Слушаю, с&nbsp;чем вы пришли, и&nbsp;честно говорю, смогу ли помочь и&nbsp;сколько встреч понадобится.</p></article>
-      <article class="step"><div class="step-img"><img src="img/step2.jpg" alt="Рука на груди: внимание к телу" loading="lazy"></div><b class="num">02</b><h3>Работа с&nbsp;телом</h3><p>Вы ложитесь, я&nbsp;работаю с&nbsp;точками на&nbsp;теле, и&nbsp;тело само показывает, где годами было зажато. Кто-то плачет, кто-то смеётся. Потом приходит лёгкость.</p></article>
-      <article class="step"><div class="step-img"><img src="img/step3.jpg" alt="Женщина раскинула руки навстречу солнцу" loading="lazy"></div><b class="num">03</b><h3>4–6&nbsp;встреч, и&nbsp;дальше сами</h3><p>Я&nbsp;не&nbsp;веду людей годами. Вы уходите с&nbsp;силами, а&nbsp;если нужно, идёте в&nbsp;терапию уже не&nbsp;с&nbsp;нуля.</p></article>
-    </div>
-    <p class="note">Подход основан на&nbsp;телесной терапии и&nbsp;работе с&nbsp;подсознанием через тело. Это не&nbsp;медицинская услуга и&nbsp;не&nbsp;замена лечению. Перед практикой я&nbsp;прошу заполнить анкету: есть противопоказания.</p>
+<section class="sec wrap" id="dlya">
+  <div class="head">
+    <h2>Если вы&nbsp;оказались здесь, то&nbsp;вам точно сюда</h2>
+    <p>Ничего не&nbsp;бывает просто так. Прочти… Может быть, ты&nbsp;сейчас чувствуешь именно это.</p>
   </div>
+  <ul class="asks">
+    <li>«Вроде&nbsp;бы&nbsp;всё хорошо, но&nbsp;ничего не&nbsp;радует»</li>
+    <li>Постоянная тревога и&nbsp;напряжение, не&nbsp;получается расслабиться</li>
+    <li>Нет сил, апатия, ничего не&nbsp;хочется, не&nbsp;знаешь, что делать</li>
+    <li>Опустошение, выгорание, всё достало</li>
+    <li>Нервы на&nbsp;пределе, «не&nbsp;вывожу», на&nbsp;грани</li>
+    <li>Не&nbsp;можешь плакать или не&nbsp;справляешься с&nbsp;эмоциями</li>
+    <li>Потеря чувствительности в&nbsp;теле, зажимы</li>
+    <li>«Мир рухнул», и&nbsp;непонятно, как собрать себя по&nbsp;кусочкам</li>
+    <li>Отношения с&nbsp;близкими натянуты, не&nbsp;хватает тепла и&nbsp;близости</li>
+    <li>Хочется по-другому, но&nbsp;не&nbsp;знаешь как</li>
+  </ul>
 </section>
 
-<section class="ott sec" id="ottepel" data-bg="#f3d3c2" data-ink="dark">
-  <div class="wrap">
-    <p class="kick">19 декабря, суббота, Москва</p>
-    <h2 class="h2 big rv">5&nbsp;часов для&nbsp;себя</h2>
-    <div class="ott-grid">
-      <div>
-        <p class="lead">Телесные и&nbsp;энергетические практики на&nbsp;расслабление, наполнение, доверие, принятие и&nbsp;отпускание внутренней боли. Работа с&nbsp;подсознанием через тело. Потом пьём ароматный чай с&nbsp;травами Алтая и&nbsp;делимся в&nbsp;узком кругу своими ощущениями.</p>
-        <ul class="why">
-          <li>Чтобы успокоиться и&nbsp;расслабиться</li>
-          <li>Чтобы понять, что ты не&nbsp;одна и&nbsp;не&nbsp;один</li>
-          <li>Чтобы выдохнуть тревогу и&nbsp;вдохнуть спокойствие</li>
-          <li>Чтобы вернуть энергию и&nbsp;опору в&nbsp;себе</li>
-        </ul>
-        <p class="lead">Здесь нет осуждения. Здесь понимание, доверие и&nbsp;принятие. Цена растёт по&nbsp;мере того, как заполняется зал: кто раньше, тот дешевле.</p>
-        <div class="tiers">
-          <div class="tier t1"><i></i><b>4 900 ₽</b><span>первые места</span></div>
-          <div class="tier t2"><i></i><b>7 900 ₽</b><span>следующие</span></div>
-          <div class="tier t3"><i></i><b>9 900 ₽</b><span>последние</span></div>
-        </div>
-        <p class="free" id="freeLine">Сейчас действует цена 4&nbsp;900&nbsp;₽, по&nbsp;ней осталось 7&nbsp;мест</p>
-        <a class="btn btn-ink wide" href="#zapis" data-tariff="ottepel">Записаться на&nbsp;19&nbsp;декабря</a>
-        <p class="vip"><b>Первый ряд, 15&nbsp;000&nbsp;₽.</b> Место рядом со&nbsp;мной и&nbsp;20&nbsp;минут вдвоём после практики. <a class="link" href="#zapis" data-tariff="vip">Хочу в&nbsp;первый ряд</a></p>
-      </div>
-      <div class="hall-wrap">
-        <figure class="reel">
-          <video id="hallVideo" src="img/hall.mp4" poster="img/hall-poster.jpg" muted loop playsinline preload="metadata" aria-label="Как проходит практика: видео из зала"></video>
-          <button class="reel-snd" id="hallSnd" type="button" aria-pressed="false">Включить звук</button>
-          <button class="reel-play" id="hallPlay" type="button" aria-label="Смотреть видео со звуком"><span aria-hidden="true"></span>Смотреть</button>
-          <figcaption>Так это проходит вживую</figcaption>
-        </figure>
-      </div>
+<section class="mama">
+  <div class="wrap mama-in">
+    <figure class="mama-img"><img src="img/o-mama.jpg" alt="Женщина обнимает себя в поле на закате" loading="lazy"></figure>
+    <div class="mama-text">
+      <p class="kicker">Отдельно мамам</p>
+      <h2>Когда родился ребёнок, все спросили, как он. А&nbsp;кто спросил, как ты?</h2>
+      <p>Ты&nbsp;любишь своего ребёнка, но&nbsp;иногда так сильно скучаешь по&nbsp;себе прежней. Мечтаешь выспаться, спокойно выпить кофе и&nbsp;хотя&nbsp;бы&nbsp;несколько часов ни&nbsp;за&nbsp;кого не&nbsp;отвечать.</p>
+      <p>На&nbsp;Оттепели пять часов никто ничего от&nbsp;тебя не&nbsp;ждёт. Ты&nbsp;побудешь с&nbsp;собой, отпустишь накопленную усталость и&nbsp;вернёшься домой наполненной.</p>
+      <p class="quote">Усталость не&nbsp;делает тебя плохой матерью.</p>
+      <a class="btn" href="#zapis" data-tariff="ottepel">Хочу на&nbsp;Оттепель</a>
     </div>
   </div>
 </section>
 
-<section class="zapis sec" id="zapis" data-bg="#fbf1ea" data-ink="dark">
-  <div class="wrap zapis-in">
+<section class="sec wrap" id="chto">
+  <div class="split">
     <div>
-      <p class="kick">Запись и оплата</p>
-      <h2 class="h2 rv">Забронировать место</h2>
-      <p class="lead">Оставьте имя и телефон, дальше откроется страница оплаты. После оплаты пришлю адрес и всё, что взять с&nbsp;собой.</p>
-      <p class="zapis-alt">Есть вопрос до&nbsp;оплаты? <a href="https://t.me/olly_kaa" target="_blank" rel="noopener">Напишите мне в&nbsp;Telegram</a></p>
+      <p class="kicker">О&nbsp;практике</p>
+      <h2>Что такое Оттепель</h2>
     </div>
+    <div class="prose">
+      <p><b>Это 5 часов телесных и&nbsp;энергетических практик в&nbsp;группе и&nbsp;работа с&nbsp;подсознанием через тело.</b></p>
+      <p>Главная задача практик: помочь человеку связать его чувства, разум и&nbsp;тело, восстановить утраченные связи между ними.</p>
+      <p>Практики направлены на&nbsp;доверие, принятие, открытие сердца, раскрепощение, выстраивание личных границ, наполнение, сонастройку с&nbsp;собой и&nbsp;своим телом, восполнение энергетического ресурса.</p>
+    </div>
+  </div>
+  <ul class="why">
+    <li><b>Успокоиться и&nbsp;расслабиться</b></li>
+    <li><b>Выдохнуть тревогу</b> и&nbsp;вдохнуть спокойствие и&nbsp;уверенность</li>
+    <li><b>Понять, что ты&nbsp;не&nbsp;один</b> и&nbsp;не&nbsp;одна</li>
+    <li><b>Вернуть энергию</b> и&nbsp;опору в&nbsp;себе</li>
+    <li><b>Прочувствовать, как можно по-другому:</b> дышать полной грудью, почувствовать лёгкость и&nbsp;внутреннюю свободу</li>
+  </ul>
+</section>
+
+<section class="sec wrap" id="den">
+  <div class="head">
+    <p class="kicker">Как проходит день</p>
+    <h2>Программа дня</h2>
+  </div>
+  <ol class="days">
+    <li>
+      <img src="img/o-day1.jpg" alt="Руки в тёплом свете" loading="lazy">
+      <div><span class="num">01</span><h3>Телесные и&nbsp;энергетические практики в&nbsp;группе</h3>
+      <p>Безопасные упражнения на&nbsp;разные части тела, которые восстанавливают внутреннюю энергию и&nbsp;снимают стресс.</p></div>
+    </li>
+    <li>
+      <img src="img/o-day2.jpg" alt="Руки ведущей на плечах и голове участницы во время практики" loading="lazy">
+      <div><span class="num">02</span><h3>Работа с&nbsp;подсознанием через тело</h3>
+      <p>У&nbsp;каждого процессы происходят по-разному. Кто-то плачет, злится или кричит. Это нормальная реакция психики. Именно так тело отдаёт боль и&nbsp;избавляется от&nbsp;блоков.</p></div>
+    </li>
+    <li>
+      <img src="img/o-day3.jpg" alt="Две руки касаются друг друга" loading="lazy">
+      <div><span class="num">03</span><h3>Чай и&nbsp;круг</h3>
+      <p>Пьём ароматный чай с&nbsp;травами Алтая и&nbsp;делимся в&nbsp;узком кругу своими ощущениями.</p></div>
+    </li>
+  </ol>
+
+  <figure class="reel">
+    <video id="hallVideo" src="img/hall.mp4" poster="img/hall-poster.jpg" muted loop playsinline preload="metadata" aria-label="Видео с практики в зале"></video>
+    <button class="reel-play" id="hallPlay" type="button">Смотреть</button>
+    <button class="reel-snd" id="hallSnd" type="button" hidden>Включить звук</button>
+    <figcaption>Так это проходит вживую</figcaption>
+  </figure>
+</section>
+
+<section class="atmo">
+  <img src="img/o-hills.jpg" alt="" loading="lazy">
+  <div class="atmo-in wrap">
+    <p>Здесь нет осуждения, зависти и&nbsp;злобы.</p>
+    <p>Всё, что происходит в&nbsp;стенах этого пространства, останется здесь навсегда.</p>
+    <p>Здесь можно быть настоящим и&nbsp;не&nbsp;бояться подвоха. Здесь не&nbsp;нужно носить маски.</p>
+    <p>Здесь ты&nbsp;снова обретаешь себя. Бережно и&nbsp;с&nbsp;любовью к&nbsp;себе.</p>
+  </div>
+</section>
+
+<section class="sec wrap" id="posle">
+  <div class="after">
+    <figure><img src="img/o-after.jpg" alt="Ладони на груди" loading="lazy"></figure>
+    <div>
+      <h2>Что ты&nbsp;почувствуешь в&nbsp;конце дня</h2>
+      <p class="muted">Первое, что говорят абсолютно все участники практик:</p>
+      <ul class="ticks">
+        <li>тотальное спокойствие и&nbsp;блаженство;</li>
+        <li>огромный прилив сил и&nbsp;энергии;</li>
+        <li>свободу и&nbsp;лёгкость в&nbsp;теле, сердце и&nbsp;душе;</li>
+        <li>расслабленность и&nbsp;замедленность;</li>
+        <li>зажимы в&nbsp;теле уходят.</li>
+      </ul>
+      <p>И&nbsp;как побочный эффект начинают меняться отношения и&nbsp;окружение рядом с&nbsp;тобой.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="ya">
+  <div class="host">
+    <figure class="host-img"><img src="img/hero.jpg" alt="Ольга Каа" loading="lazy"></figure>
+    <div>
+      <p class="kicker">Кто ведёт</p>
+      <h2>Ольга Каа</h2>
+      <p class="role">Психолог, работающий с&nbsp;подсознанием через тело</p>
+      <div class="prose">
+        <p>Я&nbsp;знаю, каково это: начать жить заново и&nbsp;собрать себя по&nbsp;кусочкам. Я&nbsp;пережила смерть мамы, параллельно беременность, роды, а&nbsp;затем и&nbsp;развод. Я&nbsp;знаю, как это «умереть» и&nbsp;снова найти точку опоры. Снова обрести себя.</p>
+        <p>Я&nbsp;не&nbsp;психолог, который будет слушать ваши рассказы о&nbsp;детстве. Я&nbsp;работаю с&nbsp;глубиной. С&nbsp;тем, что спрятано в&nbsp;теле.</p>
+      </div>
+      <ul class="edu">
+        <li><b>2005</b> Социальный педагог-психолог, МГППУ</li>
+        <li><b>2008</b> Психолог, МГППИ</li>
+        <li><b>2024</b> Психолог-гипнолог по&nbsp;методу ПФР, Антон Марков</li>
+        <li><b>2026</b> Квалификация «Психосоматолог»</li>
+        <li>Преподаватель возрастной и&nbsp;социальной психологии в&nbsp;МПГУ</li>
+        <li>Член международной ассоциации гипнотерапевтов по&nbsp;методу PF_R А. Маркова</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec zapis" id="zapis">
+  <div class="wrap zapis-in">
+    <div class="zinfo">
+      <p class="kicker">Дата и&nbsp;стоимость</p>
+      <h2>19 декабря, суббота</h2>
+      <p class="where">Москва, 5 часов. Адрес и&nbsp;всё, что взять с&nbsp;собой, пришлю после оплаты.</p>
+      <div class="ladder">
+        <div class="step now"><b id="pNow">4&nbsp;900&nbsp;₽</b><span>первые места</span></div>
+        <div class="step"><b>7&nbsp;900&nbsp;₽</b><span>следующие</span></div>
+        <div class="step"><b>9&nbsp;900&nbsp;₽</b><span>последние</span></div>
+      </div>
+      <p class="seats" id="seatsNote">Цена растёт по&nbsp;мере того, как заполняется зал: кто раньше, тот дешевле.</p>
+      <p class="vip"><b>Первый ряд, 15&nbsp;000&nbsp;₽.</b> Место рядом со&nbsp;мной и&nbsp;20 минут вдвоём после практики.</p>
+    </div>
+
     <form class="zform" id="zform" novalidate>
-      <fieldset class="opts" aria-describedby="eTariff">
-        <legend class="field">Что бронируем</legend>
-        <label class="opt"><input type="radio" name="tariff" value="ottepel" checked><span><b>Оттепель, 19&nbsp;декабря</b><small id="seatsNote">место на&nbsp;коврике</small></span><em id="pOttepel">4&nbsp;900&nbsp;₽</em></label>
-        <label class="opt"><input type="radio" name="tariff" value="vip"><span><b>Первый ряд, 19&nbsp;декабря</b><small>рядом со&nbsp;мной и&nbsp;20&nbsp;минут вдвоём после</small></span><em id="pVip">15&nbsp;000&nbsp;₽</em></label>
-        <label class="opt"><input type="radio" name="tariff" value="dvoe"><span><b>«Двое», 20&nbsp;декабря</b><small>практика для пары, цена за&nbsp;двоих</small></span><em id="pDvoe">25&nbsp;000&nbsp;₽</em></label>
+      <h3>Забронировать место</h3>
+      <p class="muted">Оставь имя и&nbsp;телефон, дальше откроется страница оплаты.</p>
+      <fieldset>
+        <legend class="sr">Что бронируем</legend>
+        <label class="opt"><input type="radio" name="tariff" value="ottepel" checked><span><b>Место на&nbsp;Оттепели</b><small>19 декабря</small></span><em id="pOttepel">4&nbsp;900&nbsp;₽</em></label>
+        <label class="opt"><input type="radio" name="tariff" value="vip"><span><b>Первый ряд</b><small>рядом со&nbsp;мной и&nbsp;20 минут вдвоём после</small></span><em id="pVip">15&nbsp;000&nbsp;₽</em></label>
+        <label class="opt" id="optDvoe" hidden><input type="radio" name="tariff" value="dvoe"><span><b>«Двое», 20 декабря</b><small>практика для пары, цена за&nbsp;двоих</small></span><em id="pDvoe">25&nbsp;000&nbsp;₽</em></label>
       </fieldset>
-      <div class="err" id="eTariff"></div>
-      <label class="field" for="fName">Как вас зовут</label>
-      <input class="inp" id="fName" name="name" autocomplete="name" required aria-describedby="eName">
-      <div class="err" id="eName"></div>
-      <label class="field" for="fPhone">Телефон</label>
-      <input class="inp" id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required aria-describedby="ePhone">
-      <div class="err" id="ePhone"></div>
-      <label class="field" for="fNick">Ник в&nbsp;Telegram или MAX <span class="opt-note">необязательно</span></label>
-      <input class="inp" id="fNick" name="nick" autocomplete="off" placeholder="@ник">
-      <div class="err"></div>
-      <label class="agree"><input type="checkbox" id="fAgree" aria-describedby="eAgree"> <span>Согласен(на) на&nbsp;обработку персональных данных по&nbsp;<a href="privacy.html" target="_blank">политике</a></span></label>
-      <div class="err" id="eAgree"></div>
-      <button class="btn btn-ink wide" type="submit" id="zSubmit">Перейти к&nbsp;оплате</button>
-      <p class="form-msg" id="zMsg" role="alert"></p>
+      <label class="fld"><span>Как тебя зовут</span><input class="inp" id="fName" name="name" autocomplete="name" required><i class="err" id="eName"></i></label>
+      <label class="fld"><span>Телефон</span><input class="inp" id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><i class="err" id="ePhone"></i></label>
+      <label class="fld"><span>Ник в Telegram или MAX <small>необязательно</small></span><input class="inp" id="fNick" name="nick" autocomplete="off"></label>
+      <label class="agree"><input type="checkbox" id="fAgree"><span>Согласен(на) на&nbsp;обработку персональных данных по <a href="privacy.html" target="_blank">политике</a></span></label>
+      <i class="err" id="eAgree"></i>
+      <button class="btn wide" id="zSubmit" type="submit">Перейти к&nbsp;оплате</button>
+      <p class="zmsg" id="zMsg" role="status"></p>
+      <p class="muted small">Есть вопрос до&nbsp;оплаты? <a href="https://t.me/olly_kaa" target="_blank" rel="noopener">Напиши мне в Telegram</a></p>
     </form>
   </div>
 </section>
 
-<section class="ok sec" id="ok" data-bg="#f6e6dc" data-ink="dark">
-  <div class="wrap">
-    <p class="kick">Спрашивают перед записью</p>
-    <h2 class="h2 rv">А&nbsp;если у&nbsp;меня всё&nbsp;ок?</h2>
-    <p class="lead ok-lead">Тогда тем более приходи. Оттепель не&nbsp;только для тех, кому плохо. Это пять часов, когда никто ничего от&nbsp;тебя не&nbsp;ждёт.</p>
-    <div class="ok-grid">
-      <article><h3>Перезагрузка</h3><p>Тело отпускает напряжение, которое копилось месяцами и&nbsp;которого ты уже не&nbsp;замечаешь. Многие только на&nbsp;практике понимают, как сильно были зажаты.</p></article>
-      <article><h3>Энергия</h3><p>После практики приходят лёгкость и&nbsp;силы. Дышится полной грудью, спится крепче, решения принимаются проще.</p></article>
-      <article><h3>Без телефона</h3><p>Пять часов без уведомлений, задач и&nbsp;чужих ожиданий. Только ты, тело и&nbsp;люди, которые пришли за&nbsp;тем&nbsp;же.</p></article>
-      <article><h3>Свои люди</h3><p>Круг, где можно быть собой. После практики пьём чай с&nbsp;травами Алтая, и&nbsp;часто с&nbsp;этого начинаются долгие знакомства.</p></article>
-    </div>
+<section class="sec wrap" id="org">
+  <h2>Организационные моменты</h2>
+  <div class="faq">
+    <details><summary>Что надеть?</summary><p>Одежду, в&nbsp;которой комфортно двигаться и&nbsp;лежать. Желательно тёмного цвета: футболка, топ, шорты, лёгкие штаны, носки, чтобы не&nbsp;было жарко. В&nbsp;эту одежду переодеваемся перед началом практики. В&nbsp;зале мы&nbsp;находимся босиком или в&nbsp;носках.</p></details>
+    <details><summary>Что взять с&nbsp;собой?</summary><p>Бутылку воды, она может понадобиться в&nbsp;течение дня. Из&nbsp;еды лёгкий перекус, чтобы не&nbsp;перегружать желудок.</p></details>
+    <details><summary>Кому не&nbsp;подходит?</summary><ul><li>людям на&nbsp;медикаментозном лечении у&nbsp;психотерапевта;</li><li>людям, находящимся на&nbsp;учёте в&nbsp;психдиспансере;</li><li>людям, страдающим эпилепсией;</li><li>принимающим нейролептики;</li><li>страдающим наркоманией;</li><li>беременным.</li></ul><p>Если сомневаешься, подходит&nbsp;ли&nbsp;тебе формат, напиши мне до&nbsp;записи.</p></details>
+    <details><summary>Как я&nbsp;буду себя чувствовать после?</summary><p>У&nbsp;каждого по-своему. У&nbsp;одних сразу подъём сил, лёгкость в&nbsp;теле и&nbsp;хорошее настроение. Другим хочется замедлиться и&nbsp;выспаться, бывает, что спят по&nbsp;12–14 часов. Это нормально: организм освобождается от&nbsp;стресса и&nbsp;перестраивается на&nbsp;спокойствие. Обычно это длится до&nbsp;трёх дней, а&nbsp;потом приходят силы и&nbsp;ясность.</p></details>
+    <details><summary>А&nbsp;если у&nbsp;меня всё нормально?</summary><p>Тогда тем более приходи. Оттепель не&nbsp;только для тех, кому плохо. Это пять часов, когда никто ничего от&nbsp;тебя не&nbsp;ждёт: тело отпускает напряжение, которое ты&nbsp;уже не&nbsp;замечаешь, и&nbsp;возвращаются силы.</p></details>
+    <details><summary>Где пройдёт практика?</summary><p>В&nbsp;Москве, в&nbsp;зале для практик. Точный адрес пришлю после оплаты, за&nbsp;пару дней до&nbsp;практики.</p></details>
   </div>
 </section>
 
-<section class="dvoe sec" id="dvoe" data-bg="#c65a3c" data-ink="light">
-  <div class="wrap dvoe-in">
-    <div class="pair" aria-hidden="true"><span class="c1"></span><span class="c2"></span></div>
-    <div>
-      <p class="kick">20&nbsp;декабря, практика для пар</p>
-      <h2 class="h2 big">Двое</h2>
-      <p class="lead">Для пар, которые отдалились или уже стоят на&nbsp;грани. Без выяснения, кто прав: через тело вы заново чувствуете себя и&nbsp;друг друга. Я&nbsp;сама прошла развод и&nbsp;знаю, что слова в&nbsp;такой момент не&nbsp;помогают.</p>
-      <div class="dvoe-buy"><p class="price">25 000 ₽ <small>за&nbsp;пару</small></p><a class="btn btn-light" href="#zapis" data-tariff="dvoe">Записаться вдвоём</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="packs sec" id="packs" data-bg="#4a1e24" data-ink="light">
-  <div class="wrap">
-    <p class="kick">Личная работа</p>
-    <h2 class="h2 big rv">Без разговоров</h2>
-    <div class="calc">
-      <div class="calc-l">
-        <p class="lead">Мой основной формат. Пакет из&nbsp;4&nbsp;или 6&nbsp;встреч: за&nbsp;одну глубоко не&nbsp;зайти, а&nbsp;годами ходить не&nbsp;нужно.</p>
-        <div class="seg" role="radiogroup" aria-label="Формат">
-          <button role="radio" aria-checked="true" data-f="online">Онлайн</button>
-          <button role="radio" aria-checked="false" data-f="office">В кабинете, Москва</button>
-        </div>
-        <div class="seg" role="radiogroup" aria-label="Количество встреч">
-          <button role="radio" aria-checked="true" data-n="4">4 встречи</button>
-          <button role="radio" aria-checked="false" data-n="6">6 встреч</button>
-        </div>
-        <ul class="incl" id="incl"></ul>
-      </div>
-      <div class="calc-r">
-        <p class="calc-sum"><span id="sum">90 000</span>&nbsp;₽</p>
-        <p class="calc-per" id="per">22 500 ₽ за встречу по 2 часа</p>
-        <a class="btn btn-light wide" href="https://t.me/olly_kaa" target="_blank" rel="noopener">Начать с&nbsp;бесплатного разговора</a>
-        <p class="fine-l">Если увижу, что вам нужен другой специалист, скажу честно.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="stories sec" id="stories" data-bg="#3a1a1c" data-ink="light">
-  <div class="wrap">
-    <p class="kick">Из практики</p>
-    <h2 class="h2 rv">Что меняется</h2>
-    <div class="st-grid">
-      <article class="story"><span class="st-tag">Тело</span><p>Девять лет болей в&nbsp;суставах, обследования не&nbsp;находили причину. Мы работали три встречи, и&nbsp;боль, по&nbsp;её словам, ушла.</p><span class="who">Клиентка, Москва</span></article>
-      <article class="story"><span class="st-tag">Нервная система</span><p>Мужчина под сорок: приступы по&nbsp;неврологии такие, что он не&nbsp;мог встать с&nbsp;постели. Мы работали одну встречу. С&nbsp;тех пор прошло три года, приступы не&nbsp;возвращались.</p><span class="who">Клиент, онлайн</span></article>
-    </div>
-    <p class="note">Результат у&nbsp;каждого свой. Истории рассказаны с&nbsp;согласия клиентов и&nbsp;не&nbsp;обещают результат.</p>
-  </div>
-</section>
-
-<section class="about sec" id="about" data-bg="#2a1716" data-ink="light">
-  <div class="wrap about-in">
-    <div class="about-img"><img src="img/about.jpg" alt="Ольга Каа в студии подкаста" loading="lazy"></div>
-    <div>
-      <p class="kick">Обо мне</p>
-      <h2 class="h2 rv">Я&nbsp;сама свой первый клиент</h2>
-      <p>Когда я&nbsp;была беременна, у&nbsp;мамы нашли рак четвёртой стадии. Я&nbsp;одновременно сохраняла беременность, семью и&nbsp;бизнес и&nbsp;боролась за&nbsp;маму. Мы подарили ей два года. Потом был развод, суды, измена, и&nbsp;почти в&nbsp;сорок я&nbsp;с&nbsp;ребёнком начала жизнь с&nbsp;чистого листа.</p>
-      <p><b>Вытащила меня не&nbsp;терапия годами, а&nbsp;работа с&nbsp;телом.</b> Я&nbsp;стала рассказывать об&nbsp;этом, и&nbsp;мне начали писать сотни людей: «спасибо, что делишься, у&nbsp;меня так&nbsp;же». Так появилась моя практика.</p>
-      <p>Ко&nbsp;мне приходят руководители, врачи, предприниматели. Те, кто держит всё на&nbsp;себе, сидит на&nbsp;антидепрессантах или годами ищет причину симптомов.</p>
-      <div class="regalia">
-        <div><span>2005</span>МГППУ, социальный педагог-психолог</div>
-        <div><span>2008</span>МГППИ, психолог</div>
-        <div><span>2024</span>Телесные методики, гипнотерапия</div>
-        <div><span>сейчас</span>Международное обучение телесной психотерапии</div>
-        <div><span>сцена</span>Сколково, Торгово-промышленная палата</div>
-        <div><span>14 млн</span>просмотров моих роликов на&nbsp;YouTube</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="tea sec" id="tea" data-bg="#1e1412" data-ink="light">
-  <div class="wrap">
-    <p class="kick">Подкаст</p>
-    <h2 class="h2 big rv">Три чашки чая</h2>
-    <p class="lead tea-lead">Зову гостей к&nbsp;себе домой и&nbsp;каждому завариваю свой чай. Говорим не&nbsp;об&nbsp;успехе, а&nbsp;о&nbsp;том, что за&nbsp;ним.</p>
-    <div class="cups" id="cups">
-      <div class="cup"><svg viewBox="0 0 120 110"><defs><clipPath id="cc1"><path d="M14 30h76v34a34 34 0 0 1-34 34h-8a34 34 0 0 1-34-34Z"/></clipPath></defs><g clip-path="url(#cc1)"><rect class="liq" x="0" y="30" width="120" height="70"/></g><path class="rim" d="M14 30h76v34a34 34 0 0 1-34 34h-8a34 34 0 0 1-34-34Z M90 40h6a14 14 0 0 1 0 28h-8"/></svg><b>Первая</b><span>Ты гость. Говорим о&nbsp;деле и&nbsp;пути</span></div>
-      <div class="cup"><svg viewBox="0 0 120 110"><defs><clipPath id="cc2"><path d="M14 30h76v34a34 34 0 0 1-34 34h-8a34 34 0 0 1-34-34Z"/></clipPath></defs><g clip-path="url(#cc2)"><rect class="liq" x="0" y="30" width="120" height="70"/></g><path class="rim" d="M14 30h76v34a34 34 0 0 1-34 34h-8a34 34 0 0 1-34-34Z M90 40h6a14 14 0 0 1 0 28h-8"/></svg><b>Вторая</b><span>Почётный гость. Изнанка: детство, семья, цена</span></div>
-      <div class="cup"><svg viewBox="0 0 120 110"><defs><clipPath id="cc3"><path d="M14 30h76v34a34 34 0 0 1-34 34h-8a34 34 0 0 1-34-34Z"/></clipPath></defs><g clip-path="url(#cc3)"><rect class="liq" x="0" y="30" width="120" height="70"/></g><path class="rim" d="M14 30h76v34a34 34 0 0 1-34 34h-8a34 34 0 0 1-34-34Z M90 40h6a14 14 0 0 1 0 28h-8"/></svg><b>Третья</b><span>Ты семья. И&nbsp;15&nbsp;минут практики прямо в&nbsp;кадре</span></div>
-    </div>
-    <div class="cta-row">
-      <a class="btn btn-light" href="https://www.youtube.com/@olly-kaa" target="_blank" rel="noopener">Смотреть на&nbsp;YouTube</a>
-      <a class="btn btn-line" href="https://vkvideo.ru/@3chashkichaya" target="_blank" rel="noopener">ВК Видео</a>
-    </div>
-  </div>
-</section>
-
-<section class="gift sec" id="gift" data-bg="#1a1210" data-ink="light">
-  <div class="wrap gift-in">
-    <h2 class="h2">«Оттепель» в&nbsp;подарок</h2>
-    <p>Сертификат на&nbsp;практику для того, кто давно держится из&nbsp;последних сил. Напиши мне, и&nbsp;после оплаты я&nbsp;пришлю открытку, её можно положить под ёлку.</p>
-    <a class="btn btn-light" href="https://t.me/olly_kaa" target="_blank" rel="noopener">Подарить сертификат</a>
-  </div>
-</section>
-
-<section class="faq sec" id="faq" data-bg="#17110f" data-ink="light">
-  <div class="wrap">
-    <h2 class="h2">Спрашивают чаще всего</h2>
-    <div class="faq-list">
-      <details><summary>Это эзотерика?</summary><p>Нет. Я&nbsp;работаю с&nbsp;телом и&nbsp;подсознанием: мышечное напряжение, дыхание, телесная память. Без энергий, карт и&nbsp;таблиц болезней.</p></details>
-      <details><summary>Что с&nbsp;лекарствами и&nbsp;лечением?</summary><p>Ничего не&nbsp;отменяем. Решения о&nbsp;препаратах принимает ваш врач. Я&nbsp;работаю параллельно и&nbsp;с&nbsp;той частью, которая не&nbsp;про таблетки.</p></details>
-      <details><summary>Почему 4–6 встреч, а&nbsp;не&nbsp;год?</summary><p>Через тело мы попадаем туда, куда разговор идёт месяцами. После пакета вы уходите с&nbsp;ресурсом, и&nbsp;если захотите дальше разбираться в&nbsp;терапии, у&nbsp;вас будут на&nbsp;это силы.</p></details>
-      <details><summary>Работает ли онлайн?</summary><p>Да. Онлайн я&nbsp;веду через ощущения в&nbsp;теле, без прикосновений. Самый глубокий формат всё&nbsp;же в&nbsp;кабинете.</p></details>
-      <details><summary>Кому нельзя на&nbsp;практику?</summary><p>Практика не&nbsp;подходит, если вы проходите медикаментозное лечение у&nbsp;психотерапевта или психиатра, состоите на&nbsp;учёте в&nbsp;психоневрологическом диспансере, принимаете нейролептики, у&nbsp;вас эпилепсия или наркотическая зависимость, а&nbsp;также во&nbsp;время беременности. Перед практикой пришлю короткую анкету.</p></details>
-      <details><summary>Что взять на&nbsp;«Оттепель»?</summary><p>Тёмную удобную одежду, носки и&nbsp;воду. Можно лёгкий перекус. Адрес и&nbsp;всё остальное пришлю за&nbsp;пару дней до&nbsp;практики.</p></details>
-      <details><summary>Как записаться и&nbsp;оплатить?</summary><p>Нажмите «Записаться», откроется мой Telegram-бот. В&nbsp;нём выбираете место и&nbsp;получаете ссылку на&nbsp;оплату. Если что-то непонятно, там&nbsp;же можно задать вопрос, отвечаю сама.</p></details>
-      <details><summary>Можно сначала попробовать?</summary><p>Да. В&nbsp;боте есть бесплатные практики, которые можно сделать дома, и&nbsp;короткие тесты. Так проще понять, откликается&nbsp;ли вам такая работа.</p></details>
-    </div>
-  </div>
-  <footer class="wrap foot">
-    <p class="foot-temp">36,6°</p>
-    <div class="foot-cols">
-      <div><b>Ольга Каа</b><p>Телесный терапевт. Москва и&nbsp;онлайн.</p></div>
-      <div><a href="https://t.me/mogu_budu" target="_blank" rel="noopener">Telegram «Хочу, могу, буду»</a><a href="https://www.youtube.com/@olly-kaa" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/olly_kaa" target="_blank" rel="noopener">Instagram</a></div>
-      <div><a href="https://t.me/olly_kaa" target="_blank" rel="noopener">Написать Ольге в&nbsp;Telegram</a><a href="tel:+79263540828">+7&nbsp;926&nbsp;354-08-28</a><a href="privacy.html">Политика обработки данных</a></div>
-    </div>
-    <p class="legal">ИП Капытина Ольга Владимировна, ИНН&nbsp;774304876721, ОГРНИП&nbsp;313774619800418. Услуги не&nbsp;являются медицинскими и&nbsp;не&nbsp;заменяют лечение. Имеются противопоказания, необходима консультация специалиста. Instagram принадлежит Meta, признанной экстремистской и&nbsp;запрещённой в&nbsp;РФ.</p>
-  </footer>
-</section>
 </main>
 
-<div class="dock" id="dock"><a class="btn btn-ink wide" href="#zapis" data-tariff="ottepel">Оттепель 19&nbsp;декабря, от&nbsp;4&nbsp;900&nbsp;₽</a></div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><b class="foot-logo">Оттепель</b><p>Телесные и&nbsp;энергетические практики Ольги Каа</p></div>
+    <div><p class="muted">Номер для связи</p><a class="tel" href="tel:+79263540828">+7&nbsp;926&nbsp;354-08-28</a><a href="https://t.me/olly_kaa" target="_blank" rel="noopener">Написать в Telegram</a></div>
+    <div><p class="muted">Здесь много интересного</p><a href="https://t.me/mogu_budu" target="_blank" rel="noopener">Telegram-канал «Хочу, могу, буду»</a><a href="privacy.html">Политика обработки данных</a></div>
+  </div>
+  <p class="wrap legal">ИП&nbsp;Капытина Ольга Владимировна, ИНН&nbsp;774304876721, ОГРНИП&nbsp;313774619800418. Не&nbsp;является медицинской услугой. Имеются противопоказания.</p>
+</footer>
 
-<script src="main.js?v=10" defer></script>
+<div class="dock" id="dock"><a class="btn wide" href="#zapis" data-tariff="ottepel">Забронировать место</a></div>
+
+<script src="main.js?v=20" defer></script>
 </body>
 </html>
